@@ -50,8 +50,15 @@ footer nav a { display: flex; align-items: center; min-height: 44px; color: var(
 .phone img { width: 100%; border-radius: 38px; }
 .phone::after { content: ""; position: absolute; top: 20px; left: 50%; width: 22%; height: 21px; transform: translateX(-50%); background: #000; border-radius: 99px; }
 .side { width: 270px; margin-top: 64px; }
-@media (max-width: 960px) { .phones { gap: 24px; } .share { display: none; } }
-@media (max-width: 660px) { .hero { padding-top: 12px; } .phones { height: 560px; padding-top: 40px; } .phone { width: 270px; } .side { display: none; } }
+@media (max-width: 960px) { .phones { gap: 24px; } .last { display: none; } }
+/* On phones, the screenshots scroll sideways */
+@media (max-width: 660px) {
+  .hero { padding-top: 12px; }
+  .phones { height: 560px; padding-top: 40px; gap: 20px; justify-content: flex-start; overflow: auto hidden; scroll-snap-type: x proximity; scroll-padding: 0 24px; }
+  .phone { width: 270px; margin-top: 0; scroll-snap-align: start; }
+  .last { display: block; }
+  .phones::after { content: ""; flex: none; width: 4px; }
+}
 
 /* Support and privacy */
 .text { width: 100%; max-width: 728px; margin: 0 auto; padding: 36px 24px 56px; }
